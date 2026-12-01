@@ -26,102 +26,12 @@ Built around a Trie-based dictionary structure and optimized search strategies, 
 - ♻️ **Optimized exploration** to minimize redundant searches.
 - 🧩 **Path reconstruction** to retrieve the complete transformation chain.
 
-## 🧠 How It Works
-
-The algorithm treats words as nodes in a graph, where two words are connected if they differ by exactly one character.
-
-For example, transforming `COLD` into `WARM`:
-
-```text
-COLD
- │
-CORD
- │
-CARD
- │
-WARD
- │
-WARM
+## How to run
 ```
-
-Each transition represents a single-letter change, and every word along the path must exist in the dictionary.
-
-### 🔍 Algorithm Pipeline
-
-1. **Dictionary preprocessing**  
-   Load the dictionary and organize words into an efficient Trie structure.
-
-2. **Word validation**  
-   Quickly determine whether a word exists in the dictionary.
-
-3. **Neighbor discovery**  
-   Find valid words that can be reached by changing exactly one character.
-
-4. **Path exploration**  
-   Explore possible transformations using Breadth-First Search (BFS).
-
-5. **Path reconstruction**  
-   Recover the transformation sequence once the target word is found.
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| 🐍 Python | Core algorithm implementation |
-| 🌳 Trie | Dictionary storage and word lookup |
-| 🔎 BFS | Shortest transformation path |
-| 📦 JSON | Dictionary/data storage (where applicable) |
-
-## 📊 Example
-
-**Input**
-
-```text
-Start: cold
-Target: warm
+pip install -r requirements.txt
+python setup.py
+python main.py -s {start word} -t {end_word}
 ```
-
-**Output**
-
-```text
-cold → cord → card → ward → warm
-```
-
-**Result:** A valid transformation path with 4 steps.
-
-## ⚡ Performance Goals
-
-- Reduce unnecessary dictionary lookups.
-- Avoid revisiting already explored words.
-- Reuse preprocessed dictionary structures.
-- Scale efficiently with larger word datasets.
-
-## 🗺️ Roadmap
-
-- [x] Trie-based dictionary structure
-- [x] Word validation
-- [ ] Optimized neighbor discovery
-- [ ] Shortest-path search
-- [ ] Performance benchmarking with large dictionaries
-- [ ] CLI interface
-- [ ] Interactive word ladder mode
-- [ ] Search statistics and visualization
-
-## 📁 Project Structure
-
-```text
-WordLadder/
-├── src/
-│   ├── main.py
-│   ├── trie.py
-│   └── algorithm.py
-├── data/
-│   └── words.json
-├── README.md
-└── requirements.txt
-```
-
-*Project structure may evolve as development continues.*
 
 ## 🤝 Contributing
 
